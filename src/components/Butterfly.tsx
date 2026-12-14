@@ -16,7 +16,7 @@ export default function Butterfly() {
       }}
     >
       <motion.img
-        src="/src/assets/butterfly.png"
+        src="/src/assets/titli.png"
         alt="Butterfly"
         className="w-full h-full object-contain drop-shadow-[0_0_25px_rgba(232,201,122,0.5)]"
         animate={{ scaleX: [1, 0.72, 1, 0.82, 1] }}
