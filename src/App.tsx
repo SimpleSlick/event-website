@@ -1,7 +1,18 @@
-const App = () => {
-  return (
-    <div></div>
-  )
-}
+import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import LoadingScreen from "./components/LoadingScreen";
+import Hero from "./components/hero";
 
-export default App
+export default function App() {
+  const [loading, setLoading] = useState(true);
+
+  return (
+    <div className="bg-black min-h-screen">
+      <AnimatePresence>
+        {loading && <LoadingScreen onDone={() => setLoading(false)} />}
+      </AnimatePresence>
+
+      {!loading && <Hero />}
+    </div>
+  );
+}
