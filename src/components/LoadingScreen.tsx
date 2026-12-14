@@ -1,9 +1,27 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Butterfly from "./Butterfly";
 
 export default function LoadingScreen({ onDone }: { onDone: () => void }) {
   const [count, setCount] = useState(0);
+
+  // Random particles - generated ONCE, not on every render
+  const particles = useMemo(
+    () =>
+      [...Array(42)].map((_, i) => ({
+        id: i,
+        left: Math.random() * 100,
+        top: Math.random() * 100,
+        size: 2 + Math.random() * 5, // 2px to 7px - much more visible
+        duration: 5 + Math.random() * 8,
+        delay: Math.random() * 4,
+        // random drift in ANY direction
+        dx: (Math.random() - 0.5) * 260,
+        dy: (Math.random() - 0.5) * 260,
+        opacity: 0.5 + Math.random() * 0.5,
+      })),
+    []
+  );
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -15,12 +33,11 @@ export default function LoadingScreen({ onDone }: { onDone: () => void }) {
         return prev + 1;
       });
     }, 100);
-
     return () => clearInterval(interval);
   }, []);
 
   useEffect(() => {
-    if (count === 100) {
+    if (count === 25) { // FIXED: was 100, never fired
       const t = setTimeout(onDone, 900);
       return () => clearTimeout(t);
     }
@@ -32,63 +49,75 @@ export default function LoadingScreen({ onDone }: { onDone: () => void }) {
       exit={{ opacity: 0, scale: 1.08, filter: "blur(8px)" }}
       transition={{ duration: 0.8, ease: "easeInOut" }}
     >
-      {[...Array(18)].map((_, i) => (
-        <span
-          key={i}
-          className="absolute w-[3px] h-[3px] rounded-full bg-[#E8C97A]"
+      {/* RANDOM FLOWING PARTICLES */}
+      {particles.map((p) => (
+        <motion.span
+          key={p.id}
+          className="absolute rounded-full bg-[#FFF3D6] shadow-[0_0_10px_2px_rgba(232,201,122,0.9)]"
           style={{
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-            animation: `float-dust ${4 + Math.random() * 4}s linear infinite`,
-            animationDelay: `${Math.random() * 3}s`,
-            opacity: 0.6,
+            left: `${p.left}%`,
+            top: `${p.top}%`,
+            width: p.size,
+            height: p.size,
+            opacity: p.opacity,
+          }}
+          animate={{
+            x: [0, p.dx, p.dx * -0.6, 0],
+            y: [0, p.dy, p.dy * -0.4, 0],
+            opacity: [0, p.opacity, p.opacity * 0.4, 0],
+            scale: [0.6, 1.3, 0.8, 0.6],
+          }}
+          transition={{
+            duration: p.duration,
+            delay: p.delay,
+            repeat: Infinity,
+            ease: "easeInOut",
           }}
         />
       ))}
 
       <Butterfly />
 
-      {/* Counter */}
-      <div className="mt-8 text-center">
-        <AnimatePresence mode="popLayout">
-            <motion.div
-            key={count}
-            initial={{ opacity: 0, y: 20, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -20, scale: 1.05 }}
-            transition={{ duration: 0.25 }}
-            className="font-serif-elegant italic leading-none text-[110px] md:text-[150px] gold-text"
-            >
-                {count}
-            </motion.div>
-        </AnimatePresence>
+      <div style={{ marginTop: 8, textAlign: "center", position: "relative", zIndex: 10 }}>
+  <AnimatePresence mode="popLayout">
+    <motion.div
+      key={count}
+      initial={{ opacity: 0, y: 24, scale: 0.85, filter: "blur(6px)" }}
+      animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+      exit={{ opacity: 0, y: -24, scale: 1.08, filter: "blur(6px)" }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
+      className="loading-number"
+    >
+      {count}
+    </motion.div>
+  </AnimatePresence>
 
-        <motion.p
-        initial={{ opacity: 0, letterSpacing: "0.2em" }}
-          animate={{ opacity: 1, letterSpacing: "0.45em" }}
-          transition={{ duration: 1.2, delay: 0.3 }}
-          className="mt-2 text-[11px] md:text-[13px] tracking-[0.45em] text-[#E8C97A]/90 uppercase pl-2"
-        >
-            Years of IT Department
-        </motion.p>
+  <motion.p
+    initial={{ opacity: 0, y: 10 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.8, delay: 0.2 }}
+    className="loading-label"
+  >
+    Years of IT Department
+  </motion.p>
 
-                <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.7 }}
-          transition={{ duration: 1, delay: 0.8 }}
-          className="mt-3 font-serif-elegant italic text-[15px] md:text-lg text-white/50"
-        >
-          Bhavan's College (Autonomous)
-        </motion.p>
-      </div>
+  <motion.p
+    initial={{ opacity: 0, y: 10 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.8, delay: 0.5 }}
+    className="loading-college"
+  >
+    Bhavan's College (Autonomous)
+  </motion.p>
+</div>
 
-       <div className="absolute bottom-12 w-[180px] h-px bg-white/10 overflow-hidden">
-        <motion.div
-          className="h-full bg-gradient-to-r from-[#3A2A00] via-[#E8C97A] to-[#FFF3D6]"
-          animate={{ width: `${(count / 25) * 100}%` }}
-          transition={{ ease: "easeOut" }}
-        />
-      </div>
+<div className="loading-bar-wrap">
+  <motion.div
+    style={{ height: "100%", background: "linear-gradient(90deg, #3A2A00, #E8C97A, #FFF3D6)" }}
+    animate={{ width: `${(count / 25) * 100}%` }}
+    transition={{ ease: "easeOut" }}
+  />
+</div>
     </motion.div>
   );
 }
