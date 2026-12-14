@@ -42,6 +42,20 @@ body {
   color: transparent;
 }
 
+/* Scroll reveal: section fades up when it enters the screen */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* Animations used across all sections */
 @keyframes fade-up {
   from {
@@ -94,5 +108,10 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
