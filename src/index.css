@@ -1,1 +1,98 @@
 @import "tailwindcss";
+
+@theme {
+  --color-night: #050403;
+  --color-coal: #100b06;
+  --color-gold: #ecd0aa;
+  --color-gold-deep: #c8955a;
+  --color-cream: #f3e6d6;
+  --color-muted: #b9a58f;
+  --color-line: rgba(236, 208, 170, 0.22);
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  background: #050403;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(120% 60% at 80% 0, #1d140c 0, #050403 60%) fixed,
+    #050403;
+  color: #f3e6d6;
+  font-family: "Outfit", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #c8955a;
+  color: #050403;
+}
+
+/* Gold gradient text, used on headings */
+.gold-text {
+  background: linear-gradient(100deg, #ecd0aa, #fff4e2 45%, #c8955a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Animations used across all sections */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 8px 30px rgba(200, 149, 90, 0.3);
+  }
+  50% {
+    box-shadow: 0 8px 44px rgba(236, 208, 170, 0.55);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease both;
+}
+
+.animate-float {
+  animation: float-y 4s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
