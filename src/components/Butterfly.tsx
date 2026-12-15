@@ -9,7 +9,7 @@ type Props = {
 };
 
 export default function Butterfly({
-  size = 260,
+  size = 340,
   duration = 7,
   delay = 0,
   opacity = 1,
