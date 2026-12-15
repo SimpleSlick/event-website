@@ -29,5 +29,70 @@ async def lifespan(app: FastAPI):
         supabase_key
     )
     print("Database Client Initialized Successfully")
+    yield  #This is the function that Initializes the DB at the Runtime and shuts it down as well
 
-    yield
+    app.state.supabase = None
+    print("Database Client released.")
+
+# ---- Create FastAPI App using the Lifespan Placeholder ----
+app = FastAPI(title="Techmainia 4.0 Backend", lifespan=lifespan)
+"""
+CORS are useful for Cross Origin Resource Sharing for Sharing the Resources across webs and URL. 
+For Production we use the URL of the Frontend that is Deployed and for Test Purposes we use the Default
+URL of React i.e https://localhost:5173. 
+Change this URL to the Production URL of the Frontend without lose.
+"""
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins = ["https://localhost:5173", "https://localhost:3000"],
+    allow_methods = ["*"],
+    allow_headers = ["*"],
+)
+
+# ---- Dependency : gives each function the shared DB Client ----
+async def get_supabase(request: Request):
+    """
+    We will use this in the later part of this Backend like this:
+    async def some_function(supabase: Client = Depends(get_supabase):
+    FastAPI Injects these clients created in the Lifespan
+    """
+    return request.app.state.supabase
+
+# ---- Adding the Health Function for Verifying that Backend ----
+@app.get("/health")
+async def health():
+    """
+    This is the Function that helps to check that the Backend is Alive or Not.
+    The Endpoint of this function is /health
+    """
+    return {
+        "status": "working",
+        "message": "Backend Working Normally and Server working Successfully."
+    }
+
+# ---- Function for Checking the Health of the DataBase ----
+@app.get("/health/db")
+async def health_db(supabase: Client = Depends(get_supabase)):
+    """
+    This function is used to know that whether the Backend can communicate to the Supabase or not for
+    this it reads one row from the DB (events and final_info).
+    If this fails then check the .env and then run the SQL commands in the Supabase
+    :param supabase:
+    :return:
+    """
+    try:
+        supabase.table("events").select("id").limit(1).execute()
+        supabase.table("final_info").select("final_info_id").limit(1).execute()
+    except Exception as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Cannot Reach to the Supabase Table. Check the Supabase_url and Supabase_key from the .env"
+                f"Original Error: {exc}"
+            ),
+        ) from exc
+    return {
+        "status": "Working Normally",
+        "database": "connected and working",
+        "tables_checked": ["events","final_info"],
+    }
