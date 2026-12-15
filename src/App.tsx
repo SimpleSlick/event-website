@@ -8,11 +8,12 @@ export default function App() {
 
   return (
     <div className="bg-black min-h-screen">
+      {/* ALWAYS mounted underneath - curtain reveals this, no pop */}
+      <Hero />
+
       <AnimatePresence>
         {loading && <LoadingScreen onDone={() => setLoading(false)} />}
       </AnimatePresence>
-
-      {!loading && <Hero />}
     </div>
   );
 }
