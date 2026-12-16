@@ -8,9 +8,9 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 // FIX: dust must OUTLIVE the fade, so they fade TOGETHER
 // fade starts at 1800, lasts 1400 -> ends at 3200
 // so dust must also last 3200, not 2000
-const DUST_DURATION = 3.2;
-const WIPE_AT = 1800;
-const CURTAIN_DURATION = 1.4;
+const DUST_DURATION = 4.8;
+const WIPE_AT = 2000;
+const CURTAIN_DURATION = 2.6;
 const DONE_AT = WIPE_AT + CURTAIN_DURATION * 1000; // 3200 = same as dust end
 
 export default function LoadingScreen({ onDone }: { onDone: () => void }) {
@@ -121,13 +121,13 @@ export default function LoadingScreen({ onDone }: { onDone: () => void }) {
         initial={{ opacity: 0, scaleY: 0.2 }}
         animate={
           outroStarted
-            ? { opacity: [0, 0.8, 0.4, 0], scaleY: [0.2, 1, 1, 1] }
+            ? { opacity: [0, 0.8, 0.7, 0], scaleY: [0.2, 1, 1, 1] }
             : { opacity: 0, scaleY: 0.2 }
         }
         transition={{
           duration: DUST_DURATION,
           ease: [0.16, 1, 0.3, 1],
-          times: [0, 0.3, 0.7, 1],
+          times: [0, 0.3, 0.52, 1],
         }}
       />
 
@@ -159,7 +159,7 @@ export default function LoadingScreen({ onDone }: { onDone: () => void }) {
                     -p.rise * 0.75,
                     -p.rise,
                   ],
-                  opacity: [0, 1, 0.85, 0.45, 0],
+                  opacity: [0, 1, 0.9, 0.35, 0],
                   scale: [0.5, 1, 0.95, 0.85, 0.7],
                 }
           }
@@ -167,7 +167,7 @@ export default function LoadingScreen({ onDone }: { onDone: () => void }) {
             duration: p.duration,
             delay: outroStarted ? p.delay : 0,
             ease: "linear",
-            times: [0, 0.25, 0.5, 0.75, 1],
+            times: [0, 0.25, 0.52, 0.8, 1],
           }}
         />
       ))}
