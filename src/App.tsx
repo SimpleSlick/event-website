@@ -1,15 +1,14 @@
 import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
-import LoadingScreen from "./components/LoadingScreen";
-import Hero from "./components/hero";
+import LoadingScreen from "./pages/LoadingScreen";
+import HomePage from "./pages/homePage";
 
 export default function App() {
   const [loading, setLoading] = useState(true);
 
   return (
     <div className="bg-black min-h-screen">
-      {/* ALWAYS mounted underneath - curtain reveals this, no pop */}
-      <Hero />
+      <HomePage />
 
       <AnimatePresence>
         {loading && <LoadingScreen onDone={() => setLoading(false)} />}
