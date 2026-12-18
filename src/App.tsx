@@ -4,6 +4,7 @@ import LoadingScreen from "./pages/LoadingScreen";
 import HomePage from "./pages/homePage";
 import LiquidBackground from "./components/liquidBackground";
 import GoldRainfall from "./components/GoldRainFall";
+import Navbar from "./components/navbar";
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -13,6 +14,7 @@ export default function App() {
       <LiquidBackground />
 
       {!loading && <GoldRainfall />}
+      {!loading && <Navbar />}
 
       <div className="relative z-10">
         <HomePage />
