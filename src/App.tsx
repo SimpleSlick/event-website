@@ -3,6 +3,7 @@ import { AnimatePresence } from "framer-motion";
 import LoadingScreen from "./pages/LoadingScreen";
 import HomePage from "./pages/homePage";
 import LiquidBackground from "./components/liquidBackground";
+import GoldRainfall from "./components/GoldRainFall";
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -11,8 +12,10 @@ export default function App() {
     <div className="bg-black min-h-screen">
       <LiquidBackground />
 
+      {!loading && <GoldRainfall />}
+
       <div className="relative z-10">
-      <HomePage />
+        <HomePage />
       </div>
 
       <AnimatePresence>
