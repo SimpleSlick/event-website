@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import HeroButterfly from "./HeroButterFy";
+import Countdown from "./countdown";
 import { TITLE_FONTS } from "../util/titleStrokes";
 
 // Pick the lettering:
@@ -7,7 +8,11 @@ import { TITLE_FONTS } from "../util/titleStrokes";
 //   "vibes"      Great Vibes: finer, more formal calligraphy
 //   "parisienne" Parisienne: bouncy, playful script
 const TITLE_FONT: keyof typeof TITLE_FONTS = "brush";
-const { outline: OUTLINE, pieces: PIECES, viewBox: TITLE_VIEWBOX } = TITLE_FONTS[TITLE_FONT];
+const {
+  outline: OUTLINE,
+  pieces: PIECES,
+  viewBox: TITLE_VIEWBOX,
+} = TITLE_FONTS[TITLE_FONT];
 
 const CYCLE = 9; // keep in sync with the butterfly loop (s)
 
@@ -35,7 +40,14 @@ const TIMING = PIECES.map((p) => {
 // ---------- the pen: an invisible mask that uncovers the letters as it moves ----------
 function PenMask({ w, h }: { w: number; h: number }) {
   return (
-    <mask id="tm-reveal" maskUnits="userSpaceOnUse" x={-40} y={-40} width={w + 80} height={h + 80}>
+    <mask
+      id="tm-reveal"
+      maskUnits="userSpaceOnUse"
+      x={-40}
+      y={-40}
+      width={w + 80}
+      height={h + 80}
+    >
       {PIECES.map((p, i) => {
         const { start, end } = TIMING[i];
         return (
@@ -50,7 +62,12 @@ function PenMask({ w, h }: { w: number; h: number }) {
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: [0, 0, 1, 1], opacity: [0, 0, 1, 1] }}
             transition={{
-              pathLength: { duration: CYCLE, repeat: Infinity, ease: "linear", times: [0, start, end, 1] },
+              pathLength: {
+                duration: CYCLE,
+                repeat: Infinity,
+                ease: "linear",
+                times: [0, start, end, 1],
+              },
               // a round cap shows a dot at pathLength 0, so a piece stays hidden until the pen reaches it
               opacity: {
                 duration: CYCLE,
@@ -77,7 +94,12 @@ function HandwrittenTitle() {
       <svg
         aria-hidden
         viewBox={`0 0 ${w} ${h}`}
-        style={{ width: "clamp(20rem, 42vw, 38rem)", height: "auto", overflow: "visible", display: "block" }}
+        style={{
+          width: "clamp(20rem, 42vw, 38rem)",
+          height: "auto",
+          overflow: "visible",
+          display: "block",
+        }}
       >
         <defs>
           <filter id="tm-glow" x="-10%" y="-60%" width="120%" height="220%">
@@ -86,7 +108,14 @@ function HandwrittenTitle() {
           <filter id="tm-shadow" x="-10%" y="-60%" width="120%" height="220%">
             <feGaussianBlur stdDeviation="3" />
           </filter>
-          <linearGradient id="tm-face" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={h}>
+          <linearGradient
+            id="tm-face"
+            gradientUnits="userSpaceOnUse"
+            x1="0"
+            y1="0"
+            x2="0"
+            y2={h}
+          >
             <stop offset="0%" stopColor="#FFFFFF" />
             <stop offset="55%" stopColor="#FFF6DC" />
             <stop offset="100%" stopColor="#FFE6B0" />
@@ -98,7 +127,12 @@ function HandwrittenTitle() {
         <g mask={reduced ? undefined : "url(#tm-reveal)"}>
           {/* soft ground shadow */}
           <g filter="url(#tm-shadow)">
-            <path d={OUTLINE} fill="#000" opacity={0.55} transform="translate(5 6)" />
+            <path
+              d={OUTLINE}
+              fill="#000"
+              opacity={0.55}
+              transform="translate(5 6)"
+            />
           </g>
 
           {/* thin 3D depth: stepped gold-brown copies behind the face */}
@@ -121,14 +155,15 @@ function HandwrittenTitle() {
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-black flex items-center">
+    <section className="relative min-h-screen w-full overflow-hidden bg-transparent flex items-center">
       {/* soft center glow, behind everything */}
       <div
         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none"
         style={{
           width: "70vmin",
           height: "70vmin",
-          background: "radial-gradient(circle, rgba(232,201,122,0.18) 0%, transparent 68%)",
+          background:
+            "radial-gradient(circle, rgba(232,201,122,0.18) 0%, transparent 68%)",
           filter: "blur(24px)",
         }}
       />
@@ -140,17 +175,28 @@ export default function Hero() {
           <motion.div
             className="absolute -inset-6 pointer-events-none"
             style={{
-              background: "radial-gradient(ellipse, rgba(255,240,200,0.26) 0%, transparent 70%)",
+              background:
+                "radial-gradient(ellipse, rgba(255,240,200,0.26) 0%, transparent 70%)",
               filter: "blur(30px)",
             }}
             animate={{ opacity: [0.25, 1, 1, 0.25] }}
-            transition={{ duration: CYCLE, repeat: Infinity, times: [0, WRITE_END, 0.88, 1], ease: "easeInOut" }}
+            transition={{
+              duration: CYCLE,
+              repeat: Infinity,
+              times: [0, WRITE_END, 0.88, 1],
+              ease: "easeInOut",
+            }}
           />
 
           {/* fades out at the end of each loop, so the next write-on starts clean */}
           <motion.div
             animate={{ opacity: [1, 1, 0, 0] }}
-            transition={{ duration: CYCLE, repeat: Infinity, ease: "linear", times: [0, 0.88, 0.96, 1] }}
+            transition={{
+              duration: CYCLE,
+              repeat: Infinity,
+              ease: "linear",
+              times: [0, 0.88, 0.96, 1],
+            }}
           >
             <HandwrittenTitle />
           </motion.div>
@@ -194,6 +240,17 @@ export default function Hero() {
 
       {/* ONE BUTTERFLY - right-center */}
       <HeroButterfly size={580} />
+
+      {/* COUNTDOWN - bottom center, in your black box */}
+      <div className="absolute bottom-[7%] left-1/2 z-30 w-[min(640px,92vw)] -translate-x-1/2">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.6 }}
+        >
+          <Countdown compact />
+        </motion.div>
+      </div>
     </section>
   );
 }
