@@ -2,13 +2,18 @@ import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import LoadingScreen from "./pages/LoadingScreen";
 import HomePage from "./pages/homePage";
+import LiquidBackground from "./components/liquidBackground";
 
 export default function App() {
   const [loading, setLoading] = useState(true);
 
   return (
     <div className="bg-black min-h-screen">
+      <LiquidBackground />
+
+      <div className="relative z-10">
       <HomePage />
+      </div>
 
       <AnimatePresence>
         {loading && <LoadingScreen onDone={() => setLoading(false)} />}
