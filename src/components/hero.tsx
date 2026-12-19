@@ -129,7 +129,7 @@ export default function Hero() {
   );
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-transparent flex items-center">
+    <section className="relative min-h-screen w-full bg-transparent flex items-center">
       {/* soft center glow, behind everything */}
       <div
         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none"
