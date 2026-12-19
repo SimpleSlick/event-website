@@ -14,7 +14,12 @@ type Ease = [number, number, number, number];
 const PUNCH: Ease = [0.1, 0.8, 0.25, 1]; // fast launch, long graceful slowdown
 const SOFT: Ease = [0.3, 0.6, 0.4, 1]; // slower trailing echoes
 
-const loopTiming = (lag: number, offset: number, ease: any, dur = RIPPLE_DUR) => ({
+const loopTiming = (
+  lag: number,
+  offset: number,
+  ease: any,
+  dur = RIPPLE_DUR,
+) => ({
   delay: RIPPLE_START + offset + lag,
   duration: dur,
   repeat: Infinity,
@@ -63,27 +68,50 @@ function Wave({
         boxShadow,
         filter: blur ? `blur(${blur}px)` : undefined,
         willChange: "transform, opacity",
+        transform: "translateZ(0)",
       }}
       initial={{ scale: startScale, opacity: 0 }}
       animate={{
         scale: [startScale, maxScale],
         opacity: [0, peak, peak * 0.45, 0],
-        ...(wobble ? { scaleY: [1, 0.93, 1.04, 0.97, 1], rotate: [0, 6, -4, 8] } : {}),
+        ...(wobble
+          ? { scaleY: [1, 0.93, 1.04, 0.97, 1], rotate: [0, 6, -4, 8] }
+          : {}),
       }}
       transition={{
         scale: loopTiming(lag, offset, ease),
-        opacity: { ...loopTiming(lag, offset, "linear"), times: [0, 0.07, 0.5, 1] },
-        scaleY: { ...loopTiming(lag, offset, "easeInOut"), times: [0, 0.25, 0.5, 0.75, 1] },
+        opacity: {
+          ...loopTiming(lag, offset, "linear"),
+          times: [0, 0.07, 0.5, 1],
+        },
+        scaleY: {
+          ...loopTiming(lag, offset, "easeInOut"),
+          times: [0, 0.25, 0.5, 0.75, 1],
+        },
         rotate: { ...loopTiming(lag, offset, "easeInOut") },
       }}
     />
   );
 }
 
-type Spark = { id: number; dist: number; spin: number; s: number; pink: boolean };
+type Spark = {
+  id: number;
+  dist: number;
+  spin: number;
+  s: number;
+  pink: boolean;
+};
 
 // One full ripple launched by one flap
-function RippleSet({ R, offset, sparks }: { R: number; offset: number; sparks: Spark[] }) {
+function RippleSet({
+  R,
+  offset,
+  sparks,
+}: {
+  R: number;
+  offset: number;
+  sparks: Spark[];
+}) {
   return (
     <>
       {/* wide soft wash */}
@@ -175,8 +203,14 @@ function RippleSet({ R, offset, sparks }: { R: number; offset: number; sparks: S
             }}
             transition={{
               x: loopTiming(0.1, offset, PUNCH),
-              opacity: { ...loopTiming(0.1, offset, "linear"), times: [0, 0.08, 0.6, 1] },
-              scale: { ...loopTiming(0.1, offset, "linear"), times: [0, 0.08, 0.6, 1] },
+              opacity: {
+                ...loopTiming(0.1, offset, "linear"),
+                times: [0, 0.08, 0.6, 1],
+              },
+              scale: {
+                ...loopTiming(0.1, offset, "linear"),
+                times: [0, 0.08, 0.6, 1],
+              },
             }}
           />
         </motion.div>
@@ -195,7 +229,15 @@ const ORBITS = [
 ];
 const TAIL = [0, 4, 8, 12, 16]; // degrees behind the head
 
-function Firefly({ size, o, i }: { size: number; o: (typeof ORBITS)[number]; i: number }) {
+function Firefly({
+  size,
+  o,
+  i,
+}: {
+  size: number;
+  o: (typeof ORBITS)[number];
+  i: number;
+}) {
   const radius = size * o.r;
   return (
     <motion.div
@@ -225,8 +267,18 @@ function Firefly({ size, o, i }: { size: number; o: (typeof ORBITS)[number]; i: 
                   ? "0 0 8px 2px rgba(255,170,190,0.8)"
                   : "0 0 8px 2px rgba(255,225,140,0.85)",
             }}
-            animate={{ opacity: [(1 - deg / 20) * 0.35, 1 - deg / 20, (1 - deg / 20) * 0.35] }}
-            transition={{ duration: 2.2 + i * 0.5, repeat: Infinity, ease: "easeInOut" }}
+            animate={{
+              opacity: [
+                (1 - deg / 20) * 0.35,
+                1 - deg / 20,
+                (1 - deg / 20) * 0.35,
+              ],
+            }}
+            transition={{
+              duration: 2.2 + i * 0.5,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
           />
         </div>
       ))}
@@ -249,7 +301,7 @@ export default function HeroButterfly({ size = 620 }: { size?: number }) {
         dur: 4.2 + Math.random() * 2.6,
         delay: Math.random() * 5,
       })),
-    []
+    [],
   );
 
   const sparks = useMemo<Spark[]>(
@@ -261,10 +313,13 @@ export default function HeroButterfly({ size = 620 }: { size?: number }) {
         s: 2.5 + (i % 3) * 1.4,
         pink: i % 3 === 0,
       })),
-    []
+    [],
   );
 
-  const sparkLayers = useMemo(() => [...Array(12)].map((_, i) => (i / 12) * 360), []);
+  const sparkLayers = useMemo(
+    () => [...Array(12)].map((_, i) => (i / 12) * 360),
+    [],
+  );
 
   // ===== NEW: cursor tilt (smooth spring) =====
   const mx = useMotionValue(0);
@@ -281,7 +336,7 @@ export default function HeroButterfly({ size = 620 }: { size?: number }) {
       mx.set(e.clientX / window.innerWidth - 0.5);
       my.set(e.clientY / window.innerHeight - 0.5);
     };
-    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mousemove", onMove, {passive: true});
     return () => window.removeEventListener("mousemove", onMove);
   }, [mx, my]);
 
@@ -304,7 +359,13 @@ export default function HeroButterfly({ size = 620 }: { size?: number }) {
               <div
                 key={p.id}
                 className="absolute"
-                style={{ left: "50%", top: "50%", width: 0, height: 0, transform: `rotate(${sparkLayers[i]}deg)` }}
+                style={{
+                  left: "50%",
+                  top: "50%",
+                  width: 0,
+                  height: 0,
+                  transform: `rotate(${sparkLayers[i]}deg)`,
+                }}
               >
                 <RippleSparkOnly p={p} offset={s * CYCLE} />
               </div>
@@ -320,12 +381,18 @@ export default function HeroButterfly({ size = 620 }: { size?: number }) {
             inset: "-10%",
             background:
               "repeating-conic-gradient(from 0deg, rgba(255,235,170,0.55) 0deg 4deg, transparent 4deg 22deg)",
-            WebkitMaskImage: "radial-gradient(circle, transparent 18%, #000 38%, transparent 70%)",
-            maskImage: "radial-gradient(circle, transparent 18%, #000 38%, transparent 70%)",
+            WebkitMaskImage:
+              "radial-gradient(circle, transparent 18%, #000 38%, transparent 70%)",
+            maskImage:
+              "radial-gradient(circle, transparent 18%, #000 38%, transparent 70%)",
             willChange: "transform, opacity",
           }}
           initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: [0, 0.8, 0], scale: [0.5, 1.15, 1.5], rotate: [0, 25] }}
+          animate={{
+            opacity: [0, 0.8, 0],
+            scale: [0.5, 1.15, 1.5],
+            rotate: [0, 25],
+          }}
           transition={{
             duration: 2.4,
             delay: RIPPLE_START,
@@ -342,7 +409,6 @@ export default function HeroButterfly({ size = 620 }: { size?: number }) {
             inset: "-16%",
             background:
               "radial-gradient(circle, rgba(255,230,160,0.34) 0%, rgba(232,201,122,0.16) 42%, transparent 68%)",
-            filter: "blur(24px)",
           }}
           animate={{ opacity: [0.8, 0.8, 1, 0.8], scale: [1, 1, 1.1, 1] }}
           transition={{
@@ -395,14 +461,25 @@ export default function HeroButterfly({ size = 620 }: { size?: number }) {
               opacity: [0, 1, 1, 0],
               scale: [0.5, 1, 1.2, 0.6],
             }}
-            transition={{ duration: p.dur, delay: p.delay, repeat: Infinity, ease: "easeOut" }}
+            transition={{
+              duration: p.dur,
+              delay: p.delay,
+              repeat: Infinity,
+              ease: "easeOut",
+            }}
           />
         ))}
 
         {/* NEW: cursor tilt wrapper (leans toward the mouse) */}
         <motion.div
           className="absolute inset-0 z-10"
-          style={{ x: shiftX, y: shiftY, rotateX: tiltX, rotateY: tiltY, transformPerspective: 900 }}
+          style={{
+            x: shiftX,
+            y: shiftY,
+            rotateX: tiltX,
+            rotateY: tiltY,
+            transformPerspective: 900,
+          }}
         >
           {/* butterfly flap: same main flap, plus two small idle flutters after it */}
           <motion.div
@@ -425,7 +502,6 @@ export default function HeroButterfly({ size = 620 }: { size?: number }) {
               src={heroButterflyImg}
               alt="Golden butterfly"
               className="relative z-10 w-full h-full object-contain"
-              style={{ filter: "drop-shadow(0 0 30px rgba(232,201,122,0.6))" }}
             />
 
             {/* NEW: light sweep across the wings, clipped to the butterfly's shape */}
@@ -484,10 +560,9 @@ function RippleSparkOnly({ p, offset }: { p: Spark; offset: number }) {
           height: p.s,
           marginLeft: -p.s / 2,
           marginTop: -p.s / 2,
-          background: p.pink ? "#FFD6DC" : "#FFF8DC",
-          boxShadow: p.pink
-            ? "0 0 10px 3px rgba(255,170,190,0.9)"
-            : "0 0 10px 3px rgba(255,230,150,0.9)",
+          background: p.pink
+            ? "radial-gradient(circle, #FFD6DC 0%, rgba(255,170,190,0.55) 28%, transparent 70%)"
+            : "radial-gradient(circle, #FFF8DC 0%, rgba(255,230,150,0.55) 28%, transparent 70%)",
         }}
         initial={{ x: 0, opacity: 0, scale: 0 }}
         animate={{
@@ -497,8 +572,14 @@ function RippleSparkOnly({ p, offset }: { p: Spark; offset: number }) {
         }}
         transition={{
           x: loopTiming(0.1, offset, PUNCH),
-          opacity: { ...loopTiming(0.1, offset, "linear"), times: [0, 0.08, 0.6, 1] },
-          scale: { ...loopTiming(0.1, offset, "linear"), times: [0, 0.08, 0.6, 1] },
+          opacity: {
+            ...loopTiming(0.1, offset, "linear"),
+            times: [0, 0.08, 0.6, 1],
+          },
+          scale: {
+            ...loopTiming(0.1, offset, "linear"),
+            times: [0, 0.08, 0.6, 1],
+          },
         }}
       />
     </motion.div>
