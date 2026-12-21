@@ -1,5 +1,6 @@
 import Hero from "../components/hero";
 import ShowcaseCards from "../components/ShowcaseCards";
+import Footer from "../components/footer";
 
 export default function HomePage(){
   return(
@@ -8,6 +9,7 @@ export default function HomePage(){
         <div id="home">
           <Hero />
           <ShowcaseCards />
+          <Footer />
         </div>
       </main>
     </div>
