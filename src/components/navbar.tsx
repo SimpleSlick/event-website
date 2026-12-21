@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { navLinks, site } from "../data/site";
+import { motion } from "framer-motion";
 
 const glassStyle = {
   background:
@@ -14,7 +15,7 @@ const glassStyle = {
 
 const cursive = { fontFamily: "'Pinyon Script', cursive" } as const;
 
-export default function Navbar() {
+export default function Navbar({ show = true }: { show?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
@@ -24,7 +25,17 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="fixed inset-x-3 top-4 z-50 mx-auto max-w-7xl md:inset-x-6 md:top-5">
+    <motion.header
+      initial={{ y: -110, opacity: 0 }}
+      animate={show ? { y: 0, opacity: 1 } : { y: -110, opacity: 0 }}
+      transition={{
+        duration: 0.9,
+        delay: show ? 0.15 : 0,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      style={{ pointerEvents: show ? "auto" : "none" }}
+      className="fixed inset-x-3 top-4 z-50 mx-auto max-w-6xl md:inset-x-6 md:top-5"
+    >
       <nav
         style={glassStyle}
         // taller + rounded rectangle close to oval, not full pill
@@ -114,6 +125,6 @@ export default function Navbar() {
           ))}
         </div>
       </div>
-    </header>
+    </motion.header>
   );
 }

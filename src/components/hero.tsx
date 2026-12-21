@@ -1,35 +1,42 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import {
+  animate,
+  easeInOut,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+} from "framer-motion";
+import type { MotionValue } from "framer-motion";
 import HeroButterfly from "./HeroButterFy";
 import Countdown from "./countdown";
 import { TITLE_FONTS } from "../util/titleStrokes";
+import { createTitleRenderer } from "../util/titleRender";
 
 // Pick the lettering:
 //   "brush"      Alex Brush: bold brush script, closest to the "Charlotte" reference
 //   "vibes"      Great Vibes: finer, more formal calligraphy
 //   "parisienne" Parisienne: bouncy, playful script
 const TITLE_FONT: keyof typeof TITLE_FONTS = "brush";
-const {
-  outline: OUTLINE,
-  pieces: PIECES,
-  viewBox: TITLE_VIEWBOX,
-} = TITLE_FONTS[TITLE_FONT];
+const FONT = TITLE_FONTS[TITLE_FONT];
+const { w: VB_W, h: VB_H } = FONT.viewBox;
 
-const CYCLE = 9; // keep in sync with the butterfly loop (s)
+const CYCLE = 9; // seconds per loop, keep in sync with the butterfly
 
-// ---------- handwriting timing ----------
-// The pen path is a list of short pieces in writing order. Each piece is revealed in turn, so the
-// sharp letter shapes appear exactly where the pen has been. The pen moves at a steady speed and
-// pauses briefly each time it lifts to start a new stroke.
-const WRITE_START = 0.04; // fraction of the cycle
+// ---------- handwriting timing (fractions of the loop) ----------
+const WRITE_START = 0.04;
 const WRITE_END = 0.52; // writing finishes ~4.3s into the loop
 const PEN_LIFT = 0.008; // pause between strokes
+const FADE_START = 0.88; // title fades out here, then the loop restarts clean
+const FADE_END = 0.96;
+const PAD = 30; // room around the lettering for its shadow and glow
 
-const totalLen = PIECES.reduce((sum, p) => sum + p.len, 0);
-const lifts = PIECES.filter((p) => p.lift).length;
+const totalLen = FONT.pieces.reduce((sum, p) => sum + p.len, 0);
+const lifts = FONT.pieces.filter((p) => p.lift).length;
 const usable = WRITE_END - WRITE_START - PEN_LIFT * lifts;
 
 let cursor = WRITE_START;
-const TIMING = PIECES.map((p) => {
+const TIMING = FONT.pieces.map((p) => {
   if (p.lift) cursor += PEN_LIFT;
   const start = cursor;
   const end = start + (p.len / totalLen) * usable;
@@ -37,133 +44,99 @@ const TIMING = PIECES.map((p) => {
   return { start, end };
 });
 
-// ---------- the pen: an invisible mask that uncovers the letters as it moves ----------
-function PenMask({ w, h }: { w: number; h: number }) {
+// ---------- the handwriting title: drawn on one canvas, driven by the shared clock ----------
+function HandwrittenTitle({ progress }: { progress: MotionValue<number> }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const canvas = canvasRef.current;
+    if (!wrap || !canvas) return;
+
+    const renderer = createTitleRenderer({
+      canvas,
+      font: FONT,
+      timing: TIMING,
+      pad: PAD,
+      fadeStart: FADE_START,
+      fadeEnd: FADE_END,
+    });
+
+    const size = () => renderer.resize(wrap.clientWidth, Math.min(window.devicePixelRatio || 1, 2), progress.get());
+    size();
+
+    const stop = progress.on("change", renderer.render);
+    const ro = new ResizeObserver(size);
+    ro.observe(wrap);
+    return () => {
+      stop();
+      ro.disconnect();
+    };
+  }, [progress]);
+
   return (
-    <mask
-      id="tm-reveal"
-      maskUnits="userSpaceOnUse"
-      x={-40}
-      y={-40}
-      width={w + 80}
-      height={h + 80}
+    <div
+      ref={wrapRef}
+      className="relative"
+      style={{ width: "clamp(20rem, 42vw, 38rem)", aspectRatio: `${VB_W} / ${VB_H}` }}
     >
-      {PIECES.map((p, i) => {
-        const { start, end } = TIMING[i];
-        return (
-          <motion.path
-            key={i}
-            d={p.d}
-            fill="none"
-            stroke="#fff"
-            strokeWidth={p.w}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: [0, 0, 1, 1], opacity: [0, 0, 1, 1] }}
-            transition={{
-              pathLength: {
-                duration: CYCLE,
-                repeat: Infinity,
-                ease: "linear",
-                times: [0, start, end, 1],
-              },
-              // a round cap shows a dot at pathLength 0, so a piece stays hidden until the pen reaches it
-              opacity: {
-                duration: CYCLE,
-                repeat: Infinity,
-                ease: "linear",
-                times: [0, start, start + (end - start) * 0.2, 1],
-              },
-            }}
-          />
-        );
-      })}
-    </mask>
-  );
-}
-
-function HandwrittenTitle() {
-  const reduced = !!useReducedMotion();
-  const { w, h } = TITLE_VIEWBOX;
-
-  return (
-    <div className="relative inline-block">
       <h1 className="sr-only">TechMania 4.0</h1>
-
-      <svg
+      <canvas
+        ref={canvasRef}
         aria-hidden
-        viewBox={`0 0 ${w} ${h}`}
         style={{
-          width: "clamp(20rem, 42vw, 38rem)",
-          height: "auto",
-          overflow: "visible",
-          display: "block",
+          position: "absolute",
+          left: `${-(PAD / VB_W) * 100}%`,
+          top: `${-(PAD / VB_H) * 100}%`,
+          width: `${((VB_W + PAD * 2) / VB_W) * 100}%`,
+          height: `${((VB_H + PAD * 2) / VB_H) * 100}%`,
+          pointerEvents: "none",
         }}
-      >
-        <defs>
-          <filter id="tm-glow" x="-10%" y="-60%" width="120%" height="220%">
-            <feGaussianBlur stdDeviation="3.2" />
-          </filter>
-          <filter id="tm-shadow" x="-10%" y="-60%" width="120%" height="220%">
-            <feGaussianBlur stdDeviation="3" />
-          </filter>
-          <linearGradient
-            id="tm-face"
-            gradientUnits="userSpaceOnUse"
-            x1="0"
-            y1="0"
-            x2="0"
-            y2={h}
-          >
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="55%" stopColor="#FFF6DC" />
-            <stop offset="100%" stopColor="#FFE6B0" />
-          </linearGradient>
-          {!reduced && <PenMask w={w} h={h} />}
-        </defs>
-
-        {/* everything below is revealed by the pen */}
-        <g mask={reduced ? undefined : "url(#tm-reveal)"}>
-          {/* soft ground shadow */}
-          <g filter="url(#tm-shadow)">
-            <path
-              d={OUTLINE}
-              fill="#000"
-              opacity={0.55}
-              transform="translate(5 6)"
-            />
-          </g>
-
-          {/* thin 3D depth: stepped gold-brown copies behind the face */}
-          <path d={OUTLINE} fill="#4A3208" transform="translate(3.4 3.4)" />
-          <path d={OUTLINE} fill="#7A5418" transform="translate(2.3 2.3)" />
-          <path d={OUTLINE} fill="#B0802E" transform="translate(1.2 1.2)" />
-
-          {/* soft glow */}
-          <g filter="url(#tm-glow)">
-            <path d={OUTLINE} fill="#FFE3A0" opacity={0.45} />
-          </g>
-
-          {/* the sharp cream face */}
-          <path d={OUTLINE} fill="url(#tm-face)" />
-        </g>
-      </svg>
+      />
     </div>
   );
 }
 
 export default function Hero() {
+  const reduced = useReducedMotion();
+
+  // ONE clock for the whole title block: 0 to 1 every CYCLE seconds.
+  // The writing, glow and underline all read from it, so they can never drift apart.
+  const progress = useMotionValue(reduced ? 0.7 : 0);
+  useEffect(() => {
+    if (reduced) {
+      progress.set(0.7); // finished title, no motion
+      return;
+    }
+    const controls = animate(progress, 1, {
+      duration: CYCLE,
+      ease: "linear",
+      repeat: Infinity,
+      repeatType: "loop",
+    });
+    return () => controls.stop();
+  }, [reduced, progress]);
+
+  const glowOpacity = useTransform(progress, [0, WRITE_END, FADE_START, 1], [0.25, 1, 1, 0.25]);
+  const lineScale = useTransform(progress, [0, WRITE_END - 0.04, WRITE_END + 0.1, 1], [0, 0, 1, 1], {
+    ease: easeInOut,
+  });
+  const lineOpacity = useTransform(
+    progress,
+    [0, WRITE_END - 0.04, WRITE_END + 0.1, FADE_START, FADE_END, 1],
+    [0, 0, 1, 0.7, 0, 0],
+  );
+
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-transparent flex items-center">
+    <section className="relative min-h-screen w-full bg-transparent flex items-center">
       {/* soft center glow, behind everything */}
       <div
         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none"
         style={{
           width: "70vmin",
           height: "70vmin",
-          background:
-            "radial-gradient(circle, rgba(232,201,122,0.18) 0%, transparent 68%)",
+          background: "radial-gradient(circle, rgba(232,201,122,0.18) 0%, transparent 68%)",
           filter: "blur(24px)",
         }}
       />
@@ -175,31 +148,13 @@ export default function Hero() {
           <motion.div
             className="absolute -inset-6 pointer-events-none"
             style={{
-              background:
-                "radial-gradient(ellipse, rgba(255,240,200,0.26) 0%, transparent 70%)",
+              background: "radial-gradient(ellipse, rgba(255,240,200,0.26) 0%, transparent 70%)",
               filter: "blur(30px)",
-            }}
-            animate={{ opacity: [0.25, 1, 1, 0.25] }}
-            transition={{
-              duration: CYCLE,
-              repeat: Infinity,
-              times: [0, WRITE_END, 0.88, 1],
-              ease: "easeInOut",
+              opacity: glowOpacity,
             }}
           />
 
-          {/* fades out at the end of each loop, so the next write-on starts clean */}
-          <motion.div
-            animate={{ opacity: [1, 1, 0, 0] }}
-            transition={{
-              duration: CYCLE,
-              repeat: Infinity,
-              ease: "linear",
-              times: [0, 0.88, 0.96, 1],
-            }}
-          >
-            <HandwrittenTitle />
-          </motion.div>
+          <HandwrittenTitle progress={progress} />
 
           {/* underline, drawn once the writing is done */}
           <motion.div
@@ -208,14 +163,8 @@ export default function Hero() {
               background:
                 "linear-gradient(90deg, transparent, rgba(255,255,255,0.95), rgba(255,215,130,0.7), transparent)",
               boxShadow: "0 0 12px rgba(255,230,160,0.6)",
-            }}
-            initial={{ scaleX: 0, opacity: 0 }}
-            animate={{ scaleX: [0, 0, 1, 1, 1], opacity: [0, 0, 1, 0.7, 0] }}
-            transition={{
-              duration: CYCLE,
-              repeat: Infinity,
-              ease: "easeInOut",
-              times: [0, WRITE_END - 0.04, WRITE_END + 0.1, 0.88, 0.96],
+              scaleX: lineScale,
+              opacity: lineOpacity,
             }}
           />
         </div>
