@@ -1,9 +1,9 @@
 import { useRef } from "react";
-import "./bgmi.css";
+import "../../page_css/bgmi.css";
 import Background from "../../components/sub_components/bgmiBackground";
 import Header from "../../components/sub_components/bgmiHeader";
 import Hero from "../../components/sub_components/bgmiHero";
-import ShootLayer from "../../components/sub_components/shootLayer";
+import ShootLayer from "../../components/sub_components/shootlayer";
 import {
   Flow, Points, Airdrop, Loot, Countdown, Register, Footer,
 } from "../../components/sub_components/bgmiSections";
