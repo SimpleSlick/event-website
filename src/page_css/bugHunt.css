@@ -182,3 +182,13 @@
   pointer-events: none;
   animation: bhRipple 6.5s ease-out infinite;
 }
+
+@keyframes bhBfu {
+  to {
+    transform: translate(var(--x), -260px) rotate(30deg) scale(1.5);
+    opacity: 0;
+  }
+}
+.bh-bfl {
+  animation: bhBfu 2.4s ease-out forwards;
+}
