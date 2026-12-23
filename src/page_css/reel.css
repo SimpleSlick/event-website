@@ -1,0 +1,135 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Unbounded:wght@500;700;900&display=swap");
+.rm {
+  color: #f5eefc;
+  font-family: "DM Sans", system-ui, sans-serif;
+  overflow-x: hidden;
+  background:
+    radial-gradient(70% 35% at 10% 0, #4a1366aa, transparent 70%),
+    radial-gradient(60% 30% at 100% 40%, #6b1a3a77, transparent 70%), #0b0712;
+}
+.rm .di {
+  font-family: Unbounded, "Arial Black", sans-serif;
+}
+.rm .gt {
+  background: linear-gradient(120deg, #ff2d8a, #ff8a2d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@keyframes rmBl {
+  50% {
+    opacity: 0.15;
+  }
+}
+.rm-blink {
+  animation: rmBl 1s infinite;
+}
+@keyframes rmHu {
+  to {
+    transform: translate(var(--x), -115vh) scale(1.3);
+    opacity: 0;
+  }
+}
+.rm-fh {
+  animation: rmHu linear infinite;
+}
+@keyframes rmPing {
+  70% {
+    box-shadow: 0 0 0 16px rgba(255, 45, 138, 0);
+  }
+}
+.rm-ping {
+  animation: rmPing 2.4s infinite;
+}
+@keyframes rmBgm {
+  to {
+    background-position: 0 100%;
+  }
+}
+.rm-scr {
+  animation: rmBgm 8s ease-in-out infinite alternate;
+}
+.rm-scr-fast {
+  animation: rmBgm 3s ease-in-out infinite alternate;
+}
+@keyframes rmSn {
+  from {
+    transform: translate(-34px, 12px) scale(0.9);
+  }
+  to {
+    transform: translate(34px, -14px) scale(1.12);
+  }
+}
+.rm-sun {
+  animation: rmSn 5s ease-in-out infinite alternate;
+}
+@keyframes rmHl {
+  to {
+    transform: translateX(-20px);
+  }
+}
+.rm-hill2 {
+  animation: rmHl 7s ease-in-out infinite alternate;
+}
+@keyframes rmPf {
+  to {
+    width: 100%;
+  }
+}
+.rm-pf {
+  animation: rmPf 15s linear infinite;
+}
+.rm-pf-fast {
+  animation: rmPf 3.5s linear forwards;
+}
+@keyframes rmTy {
+  0% {
+    width: 0;
+  }
+  60%,
+  90% {
+    width: 34ch;
+  }
+  100% {
+    width: 0;
+  }
+}
+.rm-ty {
+  animation: rmTy 6s steps(34) infinite;
+}
+@keyframes rmBn {
+  50% {
+    transform: translateY(-5px) rotate(-6deg);
+  }
+}
+.rm-bn {
+  animation: rmBn 3s ease-in-out infinite;
+}
+@keyframes rmSh {
+  to {
+    background-position: 200% 0;
+  }
+}
+.rm-shine {
+  background: linear-gradient(90deg, #ff2d8a, #ff8a2d, #7a3cff, #ff2d8a);
+  background-size: 200% 100%;
+  animation: rmSh 3s linear infinite;
+}
+@keyframes rmHb {
+  to {
+    transform: translate(var(--x), -150px) scale(1.7);
+    opacity: 0;
+  }
+}
+.rm-hp {
+  animation: rmHb 1.3s ease-out forwards;
+}
+.rm .rl::-webkit-scrollbar {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rm * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
