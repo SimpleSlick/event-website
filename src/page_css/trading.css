@@ -1,0 +1,108 @@
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+.dt {
+  color: #e6f0f5;
+  font-family: "Chakra Petch", system-ui, sans-serif;
+  overflow-x: hidden;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0/40px
+      40px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0
+      0/40px 40px,
+    radial-gradient(70% 35% at 80% 0, #0d3a2a, transparent 70%),
+    #070b0e;
+}
+.dt .mono {
+  font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@keyframes dtBl {
+  50% {
+    opacity: 0.2;
+  }
+}
+.dt-blink {
+  animation: dtBl 1.2s infinite;
+}
+@keyframes dtDr {
+  to {
+    transform: translateY(-120vh);
+  }
+}
+.dt-pp {
+  animation: dtDr linear infinite;
+}
+@keyframes dtTp {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.dt-tape {
+  animation: dtTp 40s linear infinite;
+}
+@keyframes dtPing {
+  70% {
+    box-shadow: 0 0 0 14px rgba(34, 229, 138, 0);
+  }
+}
+.dt-ping {
+  animation: dtPing 2.4s infinite;
+}
+@keyframes dtCp {
+  to {
+    transform: scaleY(0.45);
+  }
+}
+.dt-cn {
+  transform-origin: bottom;
+  animation: dtCp ease-in-out infinite alternate;
+}
+@keyframes dtRun {
+  from {
+    transform: translateX(-60px);
+  }
+  to {
+    transform: translateX(calc(100vw + 60px));
+  }
+}
+.dt-bull {
+  animation: dtRun 14s linear infinite;
+}
+@keyframes dtFl {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.dt-fl {
+  animation: dtFl 3.4s ease-in-out infinite;
+}
+@keyframes dtRg {
+  15% {
+    transform: rotate(25deg);
+  }
+  35% {
+    transform: rotate(-22deg);
+  }
+  55% {
+    transform: rotate(14deg);
+  }
+  75% {
+    transform: rotate(-8deg);
+  }
+}
+.dt-ring {
+  animation: dtRg 1s;
+}
+@keyframes dtAu {
+  to {
+    transform: translateY(-220px);
+    opacity: 0;
+  }
+}
+.dt-ar {
+  animation: dtAu 1.6s ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dt * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
