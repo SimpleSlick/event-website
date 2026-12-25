@@ -1,0 +1,159 @@
+@import url("https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&display=swap");
+.th {
+  color: #f6eaff;
+  font-family: Rubik, system-ui, sans-serif;
+  overflow-x: hidden;
+  background:
+    radial-gradient(80% 40% at 50% 0, #3a1262 0, transparent 70%),
+    radial-gradient(60% 30% at 100% 60%, #4a0d3a55, transparent 70%), #0d0615;
+}
+.th .di {
+  font-family: Bungee, Impact, "Arial Black", sans-serif;
+  font-weight: 400;
+}
+@keyframes thBl {
+  50% {
+    opacity: 0.2;
+  }
+}
+.th-blink {
+  animation: thBl 1s infinite;
+}
+@keyframes thNu {
+  to {
+    transform: translate(var(--x), -115vh) rotate(var(--r));
+  }
+}
+.th-nn {
+  animation: thNu linear infinite;
+}
+@keyframes thSwp {
+  from {
+    transform: rotate(var(--a));
+  }
+  to {
+    transform: rotate(var(--b));
+  }
+}
+.th-sp {
+  animation: thSwp 7s ease-in-out infinite alternate;
+}
+@keyframes thMw {
+  50% {
+    transform: rotate(8deg) scale(1.06);
+  }
+}
+.th-mic {
+  animation: thMw 3s ease-in-out infinite;
+}
+@keyframes thRp {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+.th-rp {
+  animation: thRp 3s ease-out infinite;
+}
+@keyframes thEq {
+  0%,
+  100% {
+    transform: scaleY(0.14);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.th-eq {
+  animation: thEq ease-in-out infinite;
+}
+@keyframes thPing {
+  70% {
+    box-shadow: 0 0 0 16px rgba(255, 61, 154, 0);
+  }
+}
+.th-ping {
+  animation: thPing 2.4s infinite;
+}
+@keyframes thCl {
+  to {
+    transform: translateX(-102%);
+  }
+}
+@keyframes thCr {
+  to {
+    transform: translateX(102%);
+  }
+}
+.th-cvl {
+  animation: thCl 2.6s cubic-bezier(0.7, 0, 0.3, 1) 0.5s forwards;
+}
+.th-cvr {
+  animation: thCr 2.6s cubic-bezier(0.7, 0, 0.3, 1) 0.5s forwards;
+}
+@keyframes thBn {
+  50% {
+    transform: translateY(-5px) scale(1.06);
+  }
+}
+.th-bn {
+  animation: thBn 3s ease-in-out infinite;
+}
+@keyframes thFl {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.th-fl {
+  animation: thFl 4s ease-in-out infinite;
+}
+@keyframes thBz {
+  10% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  20% {
+    transform: scale(1);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+.th-bz {
+  animation: thBz 2.6s forwards;
+}
+@keyframes thCfa {
+  to {
+    transform: translateY(112vh) rotate(540deg);
+  }
+}
+.th-cf {
+  animation: thCfa linear forwards;
+}
+@keyframes thSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.th-vn {
+  animation: thSpin 6s linear infinite;
+  animation-play-state: paused;
+}
+.th-vn-on {
+  animation-duration: 1.6s;
+  animation-play-state: running;
+}
+@media (prefers-reduced-motion: reduce) {
+  .th * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

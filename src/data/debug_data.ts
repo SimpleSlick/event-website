@@ -28,24 +28,21 @@ export const ROUNDS = [
 export const PRIZES = [
   {
     icon: Trophy,
-    place: "1ST PLACE",
-    amount: "₹10,000",
-    text: "Cash prize + trophy + certificates for the whole team.",
-    color: "#ffc857",
+    severity: "CRITICAL · 1ST PLACE",
+    title: "Grand Bug Slayer",
+    color: "#ff4d5e",
   },
   {
     icon: Medal,
-    place: "2ND PLACE",
-    amount: "₹6,000",
-    text: "Cash prize + medals + certificates for the whole team.",
-    color: "#3fd9ff",
+    severity: "HIGH · 2ND PLACE",
+    title: "Patch Master",
+    color: "#ffc857",
   },
   {
     icon: Award,
-    place: "3RD PLACE",
-    amount: "₹3,000",
-    text: "Cash prize + certificates for the whole team.",
-    color: "#ff4d5e",
+    severity: "MEDIUM · 3RD PLACE",
+    title: "Bug Finder",
+    color: "#3fd9ff",
   },
 ];
 

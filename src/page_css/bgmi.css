@@ -1,0 +1,239 @@
+@import url("https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Rajdhani:wght@500;600;700&display=swap");
+.bgmi {
+  --bg: #0a0c09;
+  --pn: #14170f;
+  --o: #ffb21a;
+  --o2: #ff7a1a;
+  --ol: #7d8f45;
+  --r: #ff3b3b;
+  --b: #3aa0ff;
+  --tx: #ecebdd;
+  --mut: #8c9078;
+  --ln: rgba(255, 178, 26, 0.28);
+  color: var(--tx);
+  font-family: Rajdhani, "Segoe UI", system-ui, sans-serif;
+  font-weight: 500;
+  overflow-x: hidden;
+  cursor: crosshair;
+  background:
+    radial-gradient(80% 40% at 85% 0, #2a2f14 0, transparent 70%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(125, 143, 69, 0.05) 0 2px,
+      transparent 2px 14px
+    ),
+    var(--bg);
+}
+.bgmi .st {
+  font-family: "Black Ops One", Impact, "Arial Black", sans-serif;
+  font-weight: 400;
+}
+.bgmi .clip {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 16px) 0,
+    100% 16px,
+    100% 100%,
+    16px 100%,
+    0 calc(100% - 16px)
+  );
+}
+.bgmi .btnclip {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
+}
+@keyframes bgBlink {
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes bgFall {
+  to {
+    transform: translateY(115vh);
+  }
+}
+@keyframes bgSway {
+  from {
+    transform: translateX(-16px) rotate(-8deg);
+  }
+  to {
+    transform: translateX(16px) rotate(8deg);
+  }
+}
+@keyframes bgSway2 {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(8deg);
+  }
+}
+@keyframes bgPulse {
+  50% {
+    filter: brightness(1.18);
+  }
+}
+.bg-pulse {
+  animation: bgPulse 2.4s infinite;
+}
+@keyframes bgFeed {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  8% {
+    opacity: 1;
+    transform: none;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes bgHp {
+  0% {
+    width: 100%;
+  }
+  50% {
+    width: 62%;
+  }
+  100% {
+    width: 88%;
+  }
+}
+@keyframes bgCompass {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes bgShine {
+  35%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+.bg-shine {
+  animation: bgShine 6s infinite;
+}
+@keyframes bgHang {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(4deg);
+  }
+}
+@keyframes bgPop {
+  40% {
+    transform: scale(1.3) rotate(8deg);
+  }
+}
+@keyframes bgBounce {
+  50% {
+    transform: translateY(-12px) rotate(8deg);
+  }
+}
+@keyframes bgLock {
+  50% {
+    transform: rotate(45deg) scale(0.6);
+    border-color: #ffb21a;
+  }
+}
+@keyframes bgTracer {
+  0% {
+    transform: translateX(-200px) rotate(var(--a));
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  12% {
+    transform: translateX(calc(100vw + 200px)) rotate(var(--a));
+    opacity: 1;
+  }
+  13%,
+  100% {
+    opacity: 0;
+    transform: translateX(calc(100vw + 200px)) rotate(var(--a));
+  }
+}
+@keyframes bgHitMark {
+  from {
+    transform: scale(1.9);
+  }
+  to {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+}
+@keyframes bgDamage {
+  to {
+    transform: translateY(-44px);
+    opacity: 0;
+  }
+}
+@keyframes bgHole {
+  80% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes bgRecoil {
+  40% {
+    transform: translateY(3px);
+  }
+}
+.bg-recoil {
+  animation: bgRecoil 0.12s;
+}
+@keyframes bgShake {
+  20% {
+    transform: translateX(-8px) rotate(-6deg);
+  }
+  40% {
+    transform: translateX(8px) rotate(6deg);
+  }
+  60% {
+    transform: translateX(-6px);
+  }
+  80% {
+    transform: translateX(6px);
+  }
+}
+@keyframes bgSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes bgBelt {
+  to {
+    background-position-x: 34px;
+  }
+}
+.bg-belt {
+  height: 22px;
+  position: relative;
+  z-index: 2;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='22'%3E%3Crect x='2' y='6' width='18' height='10' fill='%23c9921a'/%3E%3Crect x='2' y='6' width='3' height='10' fill='%238a6010'/%3E%3Cpath d='M20 6h6l6 5-6 5h-6z' fill='%23ff7a1a'/%3E%3C/svg%3E")
+    repeat-x 0 center;
+  animation: bgBelt 2.4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bgmi *,
+  .bgmi *::before,
+  .bgmi *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
